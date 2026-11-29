@@ -44,8 +44,11 @@ def show(key):
     elif out: st.code(out)
     if err: st.code(err)
     if out: st.download_button('Download result',out,file_name=key+'.txt',key='dl_'+key)
-page=st.sidebar.radio('Engine',['Overview','Scanner','News','Entry','Exit plan','Time Machine','Budget & risk','Alerts','Financials','Bulk / block deals'])
-if page=='Overview':
+page=st.sidebar.radio('Engine',['F&O Options','Overview','Scanner','News','Entry','Exit plan','Time Machine','Budget & risk','Alerts','Financials','Bulk / block deals'])
+if page=='F&O Options':
+    from options_engine import render
+    render()
+elif page=='Overview':
     st.info('Equity intraday research. CE/PE, option premiums and Greeks are not implemented. No live order or background service is enabled.')
     if st.button('Check NSE market clock'): run('trader-alerts/alerts.py',['clock','--market','in','--json'],'clock')
     else: show('clock')
